@@ -1,0 +1,239 @@
+--------- beginning of main
+12-12 13:24:16.430   957  1158 V Robocol : received command: CMD_SET_MATCH_NUMBER(12922) 0
+12-12 13:24:16.433   957  1158 V Robocol : received command: CMD_INIT_OP_MODE(12923) Final Biobuzz Dec11 RED
+12-12 13:24:16.463   957  1225 V RobotCore: thread: ...terminating 'OpModeThread'
+12-12 13:24:16.466   957  1183 I RobotCore: Attempting to switch to OpMode Final Biobuzz Dec11 RED
+12-12 13:24:16.472   957  1183 I RobotCore: ******************** START - OPMODE Final Biobuzz Dec11 RED ********************
+12-12 13:24:16.668   957  1183 D HardwareMap: Clearing which device instances have been retrieved
+12-12 13:24:16.672   957  1228 V RobotCore: thread: 'OpModeThread' starting...
+12-12 13:24:16.707   957  1167 V Robocol : sending CMD_NOTIFY_INIT_OP_MODE(38484), attempt: 0
+12-12 13:24:16.829   957  1228 I I2C     : Automatically initializing I2C device GoBildaPrismDriver (USB (embedded); module 173; bus 2; addr7=0x38)
+12-12 13:24:16.836   957  1228 I I2C     : Automatically initializing I2C device GoBildaPinpointDriver (USB (embedded); module 173; bus 1; addr7=0x31)
+12-12 13:24:21.271   957  1158 V Robocol : received command: CMD_RUN_OP_MODE(13098) Final Biobuzz Dec11 RED
+12-12 13:24:21.308   957  1167 V Robocol : sending CMD_NOTIFY_RUN_OP_MODE(39484), attempt: 0
+12-12 13:24:48.481   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.481   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.481   957  1228 E LynxI2cDeviceSynch: placeholder: readStatusQuery
+12-12 13:24:48.483   957  1183 D RobotCore: system telemetry: key=$System$Warning$ msg="Error communicating with I2C device(s) 'pinpoint'. Check your wiring and configuration."
+12-12 13:24:48.502   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.502   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.508   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.509   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.518   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.518   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.543   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.543   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.556   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.556   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.562   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.562   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.567   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.568   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.573   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.574   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.579   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.580   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.585   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.586   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.593   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.593   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.601   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.602   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.603   957  1170 V SoundInfo: construct(0x04f134bf)
+12-12 13:24:48.608   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.608   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.614   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.614   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.619   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.620   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.626   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.626   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.633   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.633   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.639   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.639   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.645   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.645   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.649   957  1169 I MediaCodec: callingProcessName:com.qualcomm.ftcrobotcontroller
+12-12 13:24:48.652   957  1235 I ACodec  : onAllocateComponent:6752 mSoftCodecPref:0 componentName:
+12-12 13:24:48.652   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.652   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.653   957  1235 I ACodec  : onAllocateComponent:6783 mSoftCodecPref:0 componentName:OMX.google.raw.decoder
+12-12 13:24:48.658   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.658   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.664   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.665   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.672   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.673   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.679   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.679   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.685   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.686   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.692   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.692   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.698   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.698   957  1082 D SoundPlayer: onLoadComplete(samp=3|ms=2509, samp=3)=0
+12-12 13:24:48.698   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.701   957  1170 W AudioTrack: AUDIO_OUTPUT_FLAG_FAST denied by client; transfer 4, track 48000 Hz, output 44100 Hz
+12-12 13:24:48.704   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.705   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.707   957  1170 D SoundPlayer: playing volume=0.000000 samp=3|ms=2509
+12-12 13:24:48.712   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.712   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.717   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.717   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.722   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.722   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.728   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.728   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.737   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.737   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.742   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.742   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.747   957  1167 V Robocol : sending CMD_PLAY_SOUND(46023), attempt: 0
+12-12 13:24:48.748   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.748   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.755   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.755   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.760   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.760   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.768   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.768   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.777   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.777   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.783   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.783   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.788   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.788   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.798   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.798   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.807   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.807   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.816   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.816   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.821   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.822   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.827   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.827   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.833   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.834   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.839   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.839   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.847   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.848   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.853   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.854   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.860   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.860   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.866   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.867   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.874   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.874   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.886   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.886   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.891   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.892   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.897   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.897   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.903   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.903   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.911   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.911   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.927   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.927   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.952   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.952   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.958   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.959   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.974   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.974   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.987   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.987   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:48.997   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:48.998   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:49.014   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:49.014   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:49.020   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:49.020   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:49.027   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:49.027   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:49.034   957  1228 V RobotCore: addr=false data=false arb=true clock=false
+12-12 13:24:49.034   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:49.099   957  1162 V RobotCore: nack rec'd mod=173 msg#=105 ref#=0 reason=I2C_TIMEOUT_SDA_STUCK:44
+12-12 13:24:49.100   957  1228 E LynxI2cDeviceSynch: exception thrown during lynx communication
+12-12 13:24:49.104   957  1228 E LynxI2cDeviceSynch: com.qualcomm.hardware.lynx.LynxNackException: ((embedded) #173) LynxI2cReadStatusQueryCommand: nack received: I2C_TIMEOUT_SDA_STUCK:44
+12-12 13:24:49.104   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.hardware.lynx.commands.LynxRespondable.responseOrThrow(LynxRespondable.java:324)
+12-12 13:24:49.105   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.hardware.lynx.commands.LynxRespondable.sendReceive(LynxRespondable.java:263)
+12-12 13:24:49.105   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.hardware.lynx.LynxI2cDeviceSynch.pollForReadResult(LynxI2cDeviceSynch.java:613)
+12-12 13:24:49.106   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.hardware.lynx.LynxI2cDeviceSynchV2$2.get(LynxI2cDeviceSynchV2.java:73)
+12-12 13:24:49.107   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.hardware.lynx.LynxI2cDeviceSynchV2$2.get(LynxI2cDeviceSynchV2.java:67)
+12-12 13:24:49.107   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.hardware.lynx.LynxModule.acquireI2cLockWhile(LynxModule.java:1989)
+12-12 13:24:49.109   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.hardware.lynx.LynxI2cDeviceSynch.acquireI2cLockWhile(LynxI2cDeviceSynch.java:550)
+12-12 13:24:49.109   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.hardware.lynx.LynxI2cDeviceSynchV2.readTimeStamped(LynxI2cDeviceSynchV2.java:66)
+12-12 13:24:49.110   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.hardware.lynx.LynxI2cDeviceSynch.read(LynxI2cDeviceSynch.java:228)
+12-12 13:24:49.111   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.hardware.gobilda.GoBildaPinpointDriver.flexBulkRead(GoBildaPinpointDriver.java:569)
+12-12 13:24:49.111   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.hardware.gobilda.GoBildaPinpointDriver.update(GoBildaPinpointDriver.java:678)
+12-12 13:24:49.112   957  1228 E LynxI2cDeviceSynch: 	at org.firstinspires.ftc.teamcode.Odometry.update(Odometry.java:112)
+12-12 13:24:49.112   957  1228 E LynxI2cDeviceSynch: 	at org.firstinspires.ftc.teamcode.SimpleTeleOp.runOpMode(SimpleTeleOp.java:130)
+12-12 13:24:49.113   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.robotcore.eventloop.opmode.LinearOpMode.internalRunOpMode(LinearOpMode.java:199)
+12-12 13:24:49.114   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.robotcore.eventloop.opmode.OpModeInternal.lambda$internalInit$1$com-qualcomm-robotcore-eventloop-opmode-OpModeInternal(OpModeInternal.java:186)
+12-12 13:24:49.115   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.robotcore.eventloop.opmode.OpModeInternal$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-12 13:24:49.115   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.robotcore.util.ThreadPool.logThreadLifeCycle(ThreadPool.java:737)
+12-12 13:24:49.116   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.robotcore.eventloop.opmode.OpModeInternal.lambda$internalInit$2$com-qualcomm-robotcore-eventloop-opmode-OpModeInternal(OpModeInternal.java:184)
+12-12 13:24:49.117   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.robotcore.eventloop.opmode.OpModeInternal$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+12-12 13:24:49.117   957  1228 E LynxI2cDeviceSynch: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1133)
+12-12 13:24:49.118   957  1228 E LynxI2cDeviceSynch: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:607)
+12-12 13:24:49.118   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.robotcore.util.ThreadPool$ThreadFactoryImpl$1.run(ThreadPool.java:793)
+12-12 13:24:49.119   957  1228 E LynxI2cDeviceSynch: 	at java.lang.Thread.run(Thread.java:761)
+12-12 13:24:49.147   957  1183 D RobotCore: system telemetry: key=$System$None$ msg=""
+12-12 13:24:58.488   957  1228 V RobotCore: addr=false data=true arb=false clock=false
+12-12 13:24:58.488   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:24:58.488   957  1228 E LynxI2cDeviceSynch: placeholder: readStatusQuery
+12-12 13:24:58.494   957  1183 D RobotCore: system telemetry: key=$System$Warning$ msg="Error communicating with I2C device(s) 'pinpoint'. Check your wiring and configuration."
+12-12 13:24:58.504   957  1170 D SoundPlayer: playing volume=0.000000 samp=3|ms=2509
+12-12 13:24:58.507   957  1167 V Robocol : sending CMD_PLAY_SOUND(48324), attempt: 0
+12-12 13:24:58.529   957  1183 D RobotCore: system telemetry: key=$System$None$ msg=""
+12-12 13:25:03.273   957  1228 V RobotCore: addr=true data=false arb=false clock=false
+12-12 13:25:03.273   957  1228 E LynxI2cDeviceSynch: readStatusQuery: cbExpected=40 cbRead=0
+12-12 13:25:03.273   957  1228 E LynxI2cDeviceSynch: placeholder: readStatusQuery
+12-12 13:25:03.275   957  1183 D RobotCore: system telemetry: key=$System$Warning$ msg="Error communicating with I2C device(s) 'pinpoint'. Check your wiring and configuration."
+12-12 13:25:03.301   957  1170 D SoundPlayer: playing volume=0.000000 samp=3|ms=2509
+12-12 13:25:03.307   957  1167 V Robocol : sending CMD_PLAY_SOUND(49452), attempt: 0
+12-12 13:25:03.358   957  1162 V RobotCore: nack rec'd mod=173 msg#=14 ref#=0 reason=I2C_TIMEOUT_SDA_STUCK:44
+12-12 13:25:03.359   957  1228 E LynxI2cDeviceSynch: exception thrown during lynx communication
+12-12 13:25:03.361   957  1228 E LynxI2cDeviceSynch: com.qualcomm.hardware.lynx.LynxNackException: ((embedded) #173) LynxI2cReadStatusQueryCommand: nack received: I2C_TIMEOUT_SDA_STUCK:44
+12-12 13:25:03.363   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.hardware.lynx.commands.LynxRespondable.responseOrThrow(LynxRespondable.java:324)
+12-12 13:25:03.364   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.hardware.lynx.commands.LynxRespondable.sendReceive(LynxRespondable.java:263)
+12-12 13:25:03.365   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.hardware.lynx.LynxI2cDeviceSynch.pollForReadResult(LynxI2cDeviceSynch.java:613)
+12-12 13:25:03.366   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.hardware.lynx.LynxI2cDeviceSynchV2$2.get(LynxI2cDeviceSynchV2.java:73)
+12-12 13:25:03.367   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.hardware.lynx.LynxI2cDeviceSynchV2$2.get(LynxI2cDeviceSynchV2.java:67)
+12-12 13:25:03.368   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.hardware.lynx.LynxModule.acquireI2cLockWhile(LynxModule.java:1989)
+12-12 13:25:03.369   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.hardware.lynx.LynxI2cDeviceSynch.acquireI2cLockWhile(LynxI2cDeviceSynch.java:550)
+12-12 13:25:03.370   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.hardware.lynx.LynxI2cDeviceSynchV2.readTimeStamped(LynxI2cDeviceSynchV2.java:66)
+12-12 13:25:03.371   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.hardware.lynx.LynxI2cDeviceSynch.read(LynxI2cDeviceSynch.java:228)
+12-12 13:25:03.371   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.hardware.gobilda.GoBildaPinpointDriver.flexBulkRead(GoBildaPinpointDriver.java:569)
+12-12 13:25:03.372   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.hardware.gobilda.GoBildaPinpointDriver.update(GoBildaPinpointDriver.java:678)
+12-12 13:25:03.373   957  1228 E LynxI2cDeviceSynch: 	at org.firstinspires.ftc.teamcode.Odometry.update(Odometry.java:112)
+12-12 13:25:03.373   957  1228 E LynxI2cDeviceSynch: 	at org.firstinspires.ftc.teamcode.SimpleTeleOp.runOpMode(SimpleTeleOp.java:130)
+12-12 13:25:03.374   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.robotcore.eventloop.opmode.LinearOpMode.internalRunOpMode(LinearOpMode.java:199)
+12-12 13:25:03.375   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.robotcore.eventloop.opmode.OpModeInternal.lambda$internalInit$1$com-qualcomm-robotcore-eventloop-opmode-OpModeInternal(OpModeInternal.java:186)
+12-12 13:25:03.375   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.robotcore.eventloop.opmode.OpModeInternal$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-12 13:25:03.376   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.robotcore.util.ThreadPool.logThreadLifeCycle(ThreadPool.java:737)
+12-12 13:25:03.377   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.robotcore.eventloop.opmode.OpModeInternal.lambda$internalInit$2$com-qualcomm-robotcore-eventloop-opmode-OpModeInternal(OpModeInternal.java:184)
+12-12 13:25:03.378   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.robotcore.eventloop.opmode.OpModeInternal$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+12-12 13:25:03.378   957  1228 E LynxI2cDeviceSynch: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1133)
+12-12 13:25:03.378   957  1228 E LynxI2cDeviceSynch: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:607)
+12-12 13:25:03.379   957  1228 E LynxI2cDeviceSynch: 	at com.qualcomm.robotcore.util.ThreadPool$ThreadFactoryImpl$1.run(ThreadPool.java:793)
+12-12 13:25:03.379   957  1228 E LynxI2cDeviceSynch: 	at java.lang.Thread.run(Thread.java:761)
+12-12 13:25:03.397   957  1183 D RobotCore: system telemetry: key=$System$None$ msg=""
+12-12 13:27:08.834   957  1158 V Robocol : received command: CMD_INIT_OP_MODE(19870) $Stop$Robot$
+12-12 13:27:08.861   957  1228 D RobotCore: User runOpModeMethod exited
+12-12 13:27:08.863   957  1228 V RobotCore: thread: ...terminating 'OpModeThread'
+12-12 13:27:08.865   957  1183 I RobotCore: Attempting to switch to OpMode $Stop$Robot$
+12-12 13:27:08.868   957  1183 I RobotCore: ******************** STOP - OPMODE /storage/emulated/0/FIRST/matchlogs/Match-0-Final_Biobuzz_Dec11_RED.txt ********************
+12-12 13:27:08.874   957  1183 D HardwareMap: Clearing which device instances have been retrieved
+12-12 13:27:08.874   957  1243 I RobotCore: saving match logcat to /storage/emulated/0/FIRST/matchlogs/Match-0-Final_Biobuzz_Dec11_RED.txt
+12-12 13:27:08.875   957  1243 I RobotCore: logging command line: exec logcat -d -T '12-12 13:24:16.000' -f '/storage/emulated/0/FIRST/matchlogs/Match-0-Final_Biobuzz_Dec11_RED.txt' -n4 -v threadtime UsbRequestJNI:S UsbRequest:S art:W ThreadPool:W System:W ExtendedExtractor:W OMXClient:W MediaPlayer:W dalvikvm:W  *:V
+12-12 13:27:08.877   957  1245 V RobotCore: thread: 'OpModeThread' starting...
+12-12 13:27:08.907   957  1167 V Robocol : sending CMD_NOTIFY_INIT_OP_MODE(11310), attempt: 0
+12-12 13:27:08.908   957  1167 V Robocol : sending CMD_NOTIFY_RUN_OP_MODE(11312), attempt: 0

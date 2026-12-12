@@ -1,0 +1,132 @@
+--------- beginning of main
+12-12 13:21:26.109   957  1158 V Robocol : received command: CMD_SET_MATCH_NUMBER(10554) 0
+12-12 13:21:26.111   957  1158 V Robocol : received command: CMD_INIT_OP_MODE(10555) Final Biobuzz Dec 11 Auto Solo RED
+12-12 13:21:26.139   957  1197 V RobotCore: thread: ...terminating 'OpModeThread'
+12-12 13:21:26.143   957  1183 I RobotCore: Attempting to switch to OpMode Final Biobuzz Dec 11 Auto Solo RED
+12-12 13:21:26.150   957  1183 I RobotCore: ******************** START - OPMODE Final Biobuzz Dec 11 Auto Solo RED ********************
+12-12 13:21:26.369   957  1183 D HardwareMap: Clearing which device instances have been retrieved
+12-12 13:21:26.372   957  1206 V RobotCore: thread: 'OpModeThread' starting...
+12-12 13:21:26.387   957  1167 V Robocol : sending CMD_NOTIFY_INIT_OP_MODE(5866), attempt: 0
+12-12 13:21:26.504   957  1162 V RobotCore: nack rec'd mod=173 msg#=251 ref#=0 reason=SERVO_NOT_CONFIG_BEFORE_ENABLED:30
+12-12 13:21:26.505   957  1206 E LynxServoController: exception thrown during lynx communication
+12-12 13:21:26.511   957  1206 E LynxServoController: com.qualcomm.hardware.lynx.LynxNackException: ((embedded) #173) LynxSetServoEnableCommand: nack received: SERVO_NOT_CONFIG_BEFORE_ENABLED:30
+12-12 13:21:26.513   957  1206 E LynxServoController: 	at com.qualcomm.hardware.lynx.commands.LynxRespondable.throwIfNack(LynxRespondable.java:334)
+12-12 13:21:26.517   957  1206 E LynxServoController: 	at com.qualcomm.hardware.lynx.commands.LynxRespondable.send(LynxRespondable.java:242)
+12-12 13:21:26.520   957  1206 E LynxServoController: 	at com.qualcomm.hardware.lynx.LynxServoController.internalSetPwmEnable(LynxServoController.java:228)
+12-12 13:21:26.523   957  1206 E LynxServoController: 	at com.qualcomm.hardware.lynx.LynxServoController.setServoPwmEnable(LynxServoController.java:188)
+12-12 13:21:26.526   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.hardware.ServoImplEx.setPwmEnable(ServoImplEx.java:86)
+12-12 13:21:26.529   957  1206 E LynxServoController: 	at org.firstinspires.ftc.teamcode.DegreeServo.write(DegreeServo.java:168)
+12-12 13:21:26.531   957  1206 E LynxServoController: 	at org.firstinspires.ftc.teamcode.DegreeServo.holdZero(DegreeServo.java:141)
+12-12 13:21:26.532   957  1206 E LynxServoController: 	at org.firstinspires.ftc.teamcode.ArmControl.holdZero(ArmControl.java:34)
+12-12 13:21:26.533   957  1206 E LynxServoController: 	at org.firstinspires.ftc.teamcode.AutoRoutine.runOpMode(AutoRoutine.java:109)
+12-12 13:21:26.535   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.eventloop.opmode.LinearOpMode.internalRunOpMode(LinearOpMode.java:199)
+12-12 13:21:26.536   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.eventloop.opmode.OpModeInternal.lambda$internalInit$1$com-qualcomm-robotcore-eventloop-opmode-OpModeInternal(OpModeInternal.java:186)
+12-12 13:21:26.537   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.eventloop.opmode.OpModeInternal$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-12 13:21:26.538   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.util.ThreadPool.logThreadLifeCycle(ThreadPool.java:737)
+12-12 13:21:26.539   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.eventloop.opmode.OpModeInternal.lambda$internalInit$2$com-qualcomm-robotcore-eventloop-opmode-OpModeInternal(OpModeInternal.java:184)
+12-12 13:21:26.540   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.eventloop.opmode.OpModeInternal$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+12-12 13:21:26.540   957  1206 E LynxServoController: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1133)
+12-12 13:21:26.541   957  1206 E LynxServoController: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:607)
+12-12 13:21:26.541   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.util.ThreadPool$ThreadFactoryImpl$1.run(ThreadPool.java:793)
+12-12 13:21:26.542   957  1206 E LynxServoController: 	at java.lang.Thread.run(Thread.java:761)
+12-12 13:21:26.545   957  1162 V RobotCore: nack rec'd mod=173 msg#=253 ref#=0 reason=SERVO_NOT_CONFIG_BEFORE_ENABLED:30
+12-12 13:21:26.546   957  1206 E LynxServoController: exception thrown during lynx communication
+12-12 13:21:26.549   957  1206 E LynxServoController: com.qualcomm.hardware.lynx.LynxNackException: ((embedded) #173) LynxSetServoEnableCommand: nack received: SERVO_NOT_CONFIG_BEFORE_ENABLED:30
+12-12 13:21:26.550   957  1206 E LynxServoController: 	at com.qualcomm.hardware.lynx.commands.LynxRespondable.throwIfNack(LynxRespondable.java:334)
+12-12 13:21:26.550   957  1206 E LynxServoController: 	at com.qualcomm.hardware.lynx.commands.LynxRespondable.send(LynxRespondable.java:242)
+12-12 13:21:26.551   957  1206 E LynxServoController: 	at com.qualcomm.hardware.lynx.LynxServoController.internalSetPwmEnable(LynxServoController.java:228)
+12-12 13:21:26.551   957  1206 E LynxServoController: 	at com.qualcomm.hardware.lynx.LynxServoController.setServoPwmEnable(LynxServoController.java:188)
+12-12 13:21:26.551   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.hardware.ServoImplEx.setPwmEnable(ServoImplEx.java:86)
+12-12 13:21:26.552   957  1206 E LynxServoController: 	at org.firstinspires.ftc.teamcode.DegreeServo.write(DegreeServo.java:168)
+12-12 13:21:26.552   957  1206 E LynxServoController: 	at org.firstinspires.ftc.teamcode.DegreeServo.holdZero(DegreeServo.java:141)
+12-12 13:21:26.553   957  1206 E LynxServoController: 	at org.firstinspires.ftc.teamcode.ArmControl.holdZero(ArmControl.java:35)
+12-12 13:21:26.553   957  1206 E LynxServoController: 	at org.firstinspires.ftc.teamcode.AutoRoutine.runOpMode(AutoRoutine.java:109)
+12-12 13:21:26.554   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.eventloop.opmode.LinearOpMode.internalRunOpMode(LinearOpMode.java:199)
+12-12 13:21:26.555   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.eventloop.opmode.OpModeInternal.lambda$internalInit$1$com-qualcomm-robotcore-eventloop-opmode-OpModeInternal(OpModeInternal.java:186)
+12-12 13:21:26.555   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.eventloop.opmode.OpModeInternal$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-12 13:21:26.556   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.util.ThreadPool.logThreadLifeCycle(ThreadPool.java:737)
+12-12 13:21:26.556   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.eventloop.opmode.OpModeInternal.lambda$internalInit$2$com-qualcomm-robotcore-eventloop-opmode-OpModeInternal(OpModeInternal.java:184)
+12-12 13:21:26.557   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.eventloop.opmode.OpModeInternal$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+12-12 13:21:26.557   957  1206 E LynxServoController: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1133)
+12-12 13:21:26.558   957  1206 E LynxServoController: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:607)
+12-12 13:21:26.558   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.util.ThreadPool$ThreadFactoryImpl$1.run(ThreadPool.java:793)
+12-12 13:21:26.558   957  1206 E LynxServoController: 	at java.lang.Thread.run(Thread.java:761)
+12-12 13:21:26.562   957  1162 V RobotCore: nack rec'd mod=173 msg#=255 ref#=0 reason=SERVO_NOT_CONFIG_BEFORE_ENABLED:30
+12-12 13:21:26.563   957  1206 E LynxServoController: exception thrown during lynx communication
+12-12 13:21:26.566   957  1206 E LynxServoController: com.qualcomm.hardware.lynx.LynxNackException: ((embedded) #173) LynxSetServoEnableCommand: nack received: SERVO_NOT_CONFIG_BEFORE_ENABLED:30
+12-12 13:21:26.567   957  1206 E LynxServoController: 	at com.qualcomm.hardware.lynx.commands.LynxRespondable.throwIfNack(LynxRespondable.java:334)
+12-12 13:21:26.567   957  1206 E LynxServoController: 	at com.qualcomm.hardware.lynx.commands.LynxRespondable.send(LynxRespondable.java:242)
+12-12 13:21:26.568   957  1206 E LynxServoController: 	at com.qualcomm.hardware.lynx.LynxServoController.internalSetPwmEnable(LynxServoController.java:228)
+12-12 13:21:26.568   957  1206 E LynxServoController: 	at com.qualcomm.hardware.lynx.LynxServoController.setServoPwmEnable(LynxServoController.java:188)
+12-12 13:21:26.570   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.hardware.ServoImplEx.setPwmEnable(ServoImplEx.java:86)
+12-12 13:21:26.570   957  1206 E LynxServoController: 	at org.firstinspires.ftc.teamcode.DegreeServo.write(DegreeServo.java:168)
+12-12 13:21:26.571   957  1206 E LynxServoController: 	at org.firstinspires.ftc.teamcode.DegreeServo.holdZero(DegreeServo.java:141)
+12-12 13:21:26.572   957  1206 E LynxServoController: 	at org.firstinspires.ftc.teamcode.AutoRoutine.runOpMode(AutoRoutine.java:110)
+12-12 13:21:26.572   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.eventloop.opmode.LinearOpMode.internalRunOpMode(LinearOpMode.java:199)
+12-12 13:21:26.573   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.eventloop.opmode.OpModeInternal.lambda$internalInit$1$com-qualcomm-robotcore-eventloop-opmode-OpModeInternal(OpModeInternal.java:186)
+12-12 13:21:26.574   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.eventloop.opmode.OpModeInternal$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-12 13:21:26.575   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.util.ThreadPool.logThreadLifeCycle(ThreadPool.java:737)
+12-12 13:21:26.575   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.eventloop.opmode.OpModeInternal.lambda$internalInit$2$com-qualcomm-robotcore-eventloop-opmode-OpModeInternal(OpModeInternal.java:184)
+12-12 13:21:26.576   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.eventloop.opmode.OpModeInternal$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+12-12 13:21:26.577   957  1206 E LynxServoController: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1133)
+12-12 13:21:26.577   957  1206 E LynxServoController: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:607)
+12-12 13:21:26.578   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.util.ThreadPool$ThreadFactoryImpl$1.run(ThreadPool.java:793)
+12-12 13:21:26.579   957  1206 E LynxServoController: 	at java.lang.Thread.run(Thread.java:761)
+12-12 13:21:26.582   957  1162 V RobotCore: nack rec'd mod=173 msg#=2 ref#=0 reason=SERVO_NOT_CONFIG_BEFORE_ENABLED:30
+12-12 13:21:26.583   957  1206 E LynxServoController: exception thrown during lynx communication
+12-12 13:21:26.585   957  1206 E LynxServoController: com.qualcomm.hardware.lynx.LynxNackException: ((embedded) #173) LynxSetServoEnableCommand: nack received: SERVO_NOT_CONFIG_BEFORE_ENABLED:30
+12-12 13:21:26.587   957  1206 E LynxServoController: 	at com.qualcomm.hardware.lynx.commands.LynxRespondable.throwIfNack(LynxRespondable.java:334)
+12-12 13:21:26.587   957  1206 E LynxServoController: 	at com.qualcomm.hardware.lynx.commands.LynxRespondable.send(LynxRespondable.java:242)
+12-12 13:21:26.588   957  1206 E LynxServoController: 	at com.qualcomm.hardware.lynx.LynxServoController.internalSetPwmEnable(LynxServoController.java:228)
+12-12 13:21:26.588   957  1206 E LynxServoController: 	at com.qualcomm.hardware.lynx.LynxServoController.setServoPwmEnable(LynxServoController.java:188)
+12-12 13:21:26.589   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.hardware.ServoImplEx.setPwmEnable(ServoImplEx.java:86)
+12-12 13:21:26.589   957  1206 E LynxServoController: 	at org.firstinspires.ftc.teamcode.DegreeServo.write(DegreeServo.java:168)
+12-12 13:21:26.590   957  1206 E LynxServoController: 	at org.firstinspires.ftc.teamcode.DegreeServo.holdZero(DegreeServo.java:141)
+12-12 13:21:26.591   957  1206 E LynxServoController: 	at org.firstinspires.ftc.teamcode.AutoRoutine.runOpMode(AutoRoutine.java:110)
+12-12 13:21:26.591   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.eventloop.opmode.LinearOpMode.internalRunOpMode(LinearOpMode.java:199)
+12-12 13:21:26.592   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.eventloop.opmode.OpModeInternal.lambda$internalInit$1$com-qualcomm-robotcore-eventloop-opmode-OpModeInternal(OpModeInternal.java:186)
+12-12 13:21:26.592   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.eventloop.opmode.OpModeInternal$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-12 13:21:26.593   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.util.ThreadPool.logThreadLifeCycle(ThreadPool.java:737)
+12-12 13:21:26.593   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.eventloop.opmode.OpModeInternal.lambda$internalInit$2$com-qualcomm-robotcore-eventloop-opmode-OpModeInternal(OpModeInternal.java:184)
+12-12 13:21:26.594   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.eventloop.opmode.OpModeInternal$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+12-12 13:21:26.595   957  1206 E LynxServoController: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1133)
+12-12 13:21:26.595   957  1206 E LynxServoController: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:607)
+12-12 13:21:26.595   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.util.ThreadPool$ThreadFactoryImpl$1.run(ThreadPool.java:793)
+12-12 13:21:26.596   957  1206 E LynxServoController: 	at java.lang.Thread.run(Thread.java:761)
+12-12 13:21:26.599   957  1162 V RobotCore: nack rec'd mod=173 msg#=4 ref#=0 reason=SERVO_NOT_CONFIG_BEFORE_ENABLED:30
+12-12 13:21:26.600   957  1206 E LynxServoController: exception thrown during lynx communication
+12-12 13:21:26.601   957  1206 E LynxServoController: com.qualcomm.hardware.lynx.LynxNackException: ((embedded) #173) LynxSetServoEnableCommand: nack received: SERVO_NOT_CONFIG_BEFORE_ENABLED:30
+12-12 13:21:26.602   957  1206 E LynxServoController: 	at com.qualcomm.hardware.lynx.commands.LynxRespondable.throwIfNack(LynxRespondable.java:334)
+12-12 13:21:26.603   957  1206 E LynxServoController: 	at com.qualcomm.hardware.lynx.commands.LynxRespondable.send(LynxRespondable.java:242)
+12-12 13:21:26.603   957  1206 E LynxServoController: 	at com.qualcomm.hardware.lynx.LynxServoController.internalSetPwmEnable(LynxServoController.java:228)
+12-12 13:21:26.604   957  1206 E LynxServoController: 	at com.qualcomm.hardware.lynx.LynxServoController.setServoPwmEnable(LynxServoController.java:188)
+12-12 13:21:26.604   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.hardware.ServoImplEx.setPwmEnable(ServoImplEx.java:86)
+12-12 13:21:26.605   957  1206 E LynxServoController: 	at org.firstinspires.ftc.teamcode.DegreeServo.write(DegreeServo.java:168)
+12-12 13:21:26.605   957  1206 E LynxServoController: 	at org.firstinspires.ftc.teamcode.DegreeServo.holdZero(DegreeServo.java:141)
+12-12 13:21:26.605   957  1206 E LynxServoController: 	at org.firstinspires.ftc.teamcode.AutoRoutine.runOpMode(AutoRoutine.java:111)
+12-12 13:21:26.606   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.eventloop.opmode.LinearOpMode.internalRunOpMode(LinearOpMode.java:199)
+12-12 13:21:26.607   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.eventloop.opmode.OpModeInternal.lambda$internalInit$1$com-qualcomm-robotcore-eventloop-opmode-OpModeInternal(OpModeInternal.java:186)
+12-12 13:21:26.607   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.eventloop.opmode.OpModeInternal$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-12 13:21:26.608   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.util.ThreadPool.logThreadLifeCycle(ThreadPool.java:737)
+12-12 13:21:26.609   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.eventloop.opmode.OpModeInternal.lambda$internalInit$2$com-qualcomm-robotcore-eventloop-opmode-OpModeInternal(OpModeInternal.java:184)
+12-12 13:21:26.609   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.eventloop.opmode.OpModeInternal$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+12-12 13:21:26.610   957  1206 E LynxServoController: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1133)
+12-12 13:21:26.610   957  1206 E LynxServoController: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:607)
+12-12 13:21:26.611   957  1206 E LynxServoController: 	at com.qualcomm.robotcore.util.ThreadPool$ThreadFactoryImpl$1.run(ThreadPool.java:793)
+12-12 13:21:26.611   957  1206 E LynxServoController: 	at java.lang.Thread.run(Thread.java:761)
+12-12 13:21:26.614   957  1206 I I2C     : Automatically initializing I2C device GoBildaPrismDriver (USB (embedded); module 173; bus 2; addr7=0x38)
+12-12 13:21:26.619   957  1206 I I2C     : Automatically initializing I2C device GoBildaPinpointDriver (USB (embedded); module 173; bus 1; addr7=0x31)
+12-12 13:23:43.949   957  1158 V Robocol : received command: CMD_RUN_OP_MODE(12460) Final Biobuzz Dec 11 Auto Solo RED
+12-12 13:23:43.988   957  1167 V Robocol : sending CMD_NOTIFY_RUN_OP_MODE(32130), attempt: 0
+12-12 13:24:14.030   957  1158 V Robocol : received command: CMD_INIT_OP_MODE(12883) $Stop$Robot$
+12-12 13:24:14.048   957  1206 E LynxI2cDeviceSynch: placeholder: readStatusQuery
+12-12 13:24:14.054   957  1206 D RobotCore: User runOpModeMethod exited
+12-12 13:24:14.056   957  1206 V RobotCore: thread: ...terminating 'OpModeThread'
+12-12 13:24:14.057   957  1183 I RobotCore: Attempting to switch to OpMode $Stop$Robot$
+12-12 13:24:14.060   957  1183 I RobotCore: ******************** STOP - OPMODE /storage/emulated/0/FIRST/matchlogs/Match-0-Final_Biobuzz_Dec_11_Auto_Solo_RED.txt ********************
+12-12 13:24:14.065   957  1183 D HardwareMap: Clearing which device instances have been retrieved
+12-12 13:24:14.065   957  1222 I RobotCore: saving match logcat to /storage/emulated/0/FIRST/matchlogs/Match-0-Final_Biobuzz_Dec_11_Auto_Solo_RED.txt
+12-12 13:24:14.065   957  1222 I RobotCore: logging command line: exec logcat -d -T '12-12 13:21:26.000' -f '/storage/emulated/0/FIRST/matchlogs/Match-0-Final_Biobuzz_Dec_11_Auto_Solo_RED.txt' -n4 -v threadtime UsbRequestJNI:S UsbRequest:S art:W ThreadPool:W System:W ExtendedExtractor:W OMXClient:W MediaPlayer:W dalvikvm:W  *:V
+12-12 13:24:14.068   957  1225 V RobotCore: thread: 'OpModeThread' starting...
+12-12 13:24:14.079  1223  1223 I sh      : type=1400 audit(0.0:117): avc: denied { read } for name="/" dev="rootfs" ino=1 scontext=u:r:untrusted_app:s0:c512,c768 tcontext=u:object_r:rootfs:s0 tclass=dir permissive=1
+12-12 13:24:14.079  1223  1223 I sh      : type=1400 audit(0.0:118): avc: denied { open } for path="/" dev="rootfs" ino=1 scontext=u:r:untrusted_app:s0:c512,c768 tcontext=u:object_r:rootfs:s0 tclass=dir permissive=1
