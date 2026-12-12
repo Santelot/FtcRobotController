@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GO EASY auto path planner</title>
+<meta name="claude:search" content="Interactive FTC autonomous path planner and simulator for a 6x6 tile field. Pick a program and alliance, watch the robot footprint drive its route and fire at the hive, edit the waypoints and copy the matching Java driveTo and fire lines. Dark field map with red and blue alliance walls, tile labels and an animated robot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f2,#14181c);--panel:light-dark(#ffffff,#1d2329);--ink:light-dark(#13242e,#e9edf0);--mute:light-dark(#5b6b75,#93a1ab);--line:light-dark(#d6dbde,#2e3740);--blue:#1f6fff;--red:#e5383b;--acc:#ffc400;--mat:light-dark(#9aa3a8,#3a4148)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0;font-weight:800}
+button,select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px 12px}
+button{cursor:pointer;font-weight:600}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+code,pre,.mono{font-family:"Overpass Mono",ui-monospace,monospace}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{max-width:1240px;margin:0 auto;padding:20px 16px 8px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+header p{margin:4px 0 0;color:var(--mute);max-width:60ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-width:64px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button.b[aria-pressed=true]{background:var(--blue);color:#fff}.seg button.r[aria-pressed=true]{background:var(--red);color:#fff}
+</style>
+<header>
+  <div>
+    <h1>GO EASY auto path planner</h1>
+    <p>Same field math, routes and shot map as the code on the robot. Pick a program, press play, or edit the steps and copy the Java.</p>
+  </div>
+  <div class="bar">
+    <select id="prog" aria-label="Program">
+      <option value="f1shoot">Auto F1 Shoot</option>
+      <option value="solo">Auto Solo</option>
+      <option value="duo">Auto Duo</option>
+      <option value="min">Auto Minimal</option>
+      <option value="f1wait">Auto Minimal F1 Wait</option>
+      <option value="corner">Auto Minimal Corner</option>
+      <option value="custom">Custom</option>
+    </select>
+    <div class="seg" role="group" aria-label="Alliance"><button class="b" id="aB" aria-pressed="true">Blue</button><button class="r" id="aR" aria-pressed="false">Red</button></div>
+  </div>
+</header>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:8px 16px 32px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.fieldwrap{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
+canvas{display:block;width:100%;aspect-ratio:1;border-radius:6px}
+.play{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.play input[type=range]{flex:1 1 160px;min-height:44px;padding:0;border:0;background:none;accent-color:var(--acc)}
+.clock{font-family:"Overpass Mono",monospace;font-size:15px;color:var(--mute);min-width:9ch}
+</style>
+<main>
+<section>
+  <div class="fieldwrap">
+    <canvas id="cv" aria-label="Field view with the robot's path"></canvas>
+    <div class="play">
+      <button id="pp" aria-label="Play">▶ Play</button>
+      <button id="rs">Reset</button>
+      <input type="range" id="tl" min="0" max="1000" value="0" aria-label="Timeline">
+      <span class="clock" id="clk">0.0 s</span>
+      <select id="spd" aria-label="Playback speed"><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option></select>
+    </div>
+  </div>
+</section>
+
+<style>
+aside{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h2{font-size:18px;margin:0 0 8px}
+.now{font-size:15px;color:var(--mute)}
+.now b{color:var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.figs div{border-top:3px solid var(--line);padding-top:4px}
+.figs span{display:block;font-size:13px;color:var(--mute)}
+.figs b{font-size:22px;font-family:"Overpass Mono",monospace}
+.warn{color:var(--red);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:4px}
+td{padding:3px 4px;border-top:1px solid var(--line)}
+td input{width:100%;min-height:40px;padding:4px 6px}
+td.k{font-weight:600;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.start{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.start label{font-size:13px;color:var(--mute)}
+.start input{width:100%}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:14px;margin:8px 0 0}
+.steps{margin:8px 0 0;padding:0;list-style:none;font-size:15px}
+.steps li{display:grid;grid-template-columns:5ch minmax(0,1fr) 6ch;gap:8px;padding:3px 0;border-top:1px solid var(--line)}
+.steps li.on{color:var(--acc);font-weight:600}
+.bars{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:8px}
+.bars i{display:block;height:100%;background:var(--acc)}
+</style>
+<aside>
+  <div class="card">
+    <h2 id="nowT">Robot</h2>
+    <div class="now" id="now"></div>
+    <div class="figs">
+      <div><span>Turret (cmd)</span><b id="fT">–</b></div>
+      <div><span>Distance</span><b id="fD">–</b></div>
+      <div><span>Speed</span><b id="fS">–</b></div>
+      <div><span>Hood</span><b id="fH">–</b></div>
+    </div>
+    <div class="bars" title="Time used of the 30 s autonomous"><i id="budget" style="width:0"></i></div>
+    <div class="now" id="budgetT"></div>
+  </div>
+
+  <div class="card">
+    <h2>Start pose</h2>
+    <div class="start">
+      <div><label for="sx">X (in)</label><input id="sx" type="number" step="0.1"></div>
+      <div><label for="sy">Y (in)</label><input id="sy" type="number" step="0.1"></div>
+      <div><label for="sh">Heading (°)</label><input id="sh" type="number" step="1"></div>
+    </div>
+    <p class="now" style="margin:8px 0 0">Field frame: center = 0, +X toward the blue wall, +Y away from the audience, heading counter-clockwise from +X.</p>
+  </div>
+
+  <div class="card">
+    <h2>Steps</h2>
+    <p class="now" style="margin:0">driveTo: inches from the start, in the robot's start frame (forward, left). The robot keeps its start heading.</p>
+    <table><thead><tr><th>#</th><th>Step</th><th>Forward</th><th>Left</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+    <div class="row"><button id="addD">+ driveTo</button><button id="addF">+ fire</button><button id="addW">+ wait</button><label class="now" style="display:flex;gap:6px;align-items:center">Top power <input id="pw" type="number" min="0.1" max="1" step="0.05" style="width:7ch"></label></div>
+    <ol class="steps" id="sl"></ol>
+  </div>
+
+  <div class="card">
+    <h2>Java for route()</h2>
+    <pre id="java"></pre>
+    <div class="row"><button id="cp">Copy</button><span class="now" id="cpT"></span></div>
+  </div>
+</aside>
+</main>
+
+<script>
+{
+const W=70.674, T=2*W/6, LEN=14.5, WID=16.5, START_C=7.25;
+const MAP={d:[45.5,51.7,66.2,84.8],s:[1150,1150,1125,1300],h:[0,0,11,11],t:[0,13,29,34]};
+const tc=(c,r)=>[-W+T*(c+.5),-W+T*(r+.5)];
+const PROGS={
+  solo:{name:'Auto Solo',pw:.30,start:{B:[tc(4,5)[0],W-START_C,-90],R:[-tc(4,5)[0],-(W-START_C),90]},
+    steps:[['fire'],['drive',2,0],['drive',2,17.6],['drive',85.7,17.6]]},
+  f1shoot:{name:'Auto F1 Shoot',pw:.30,start:{B:[W-START_C,tc(5,0)[1],180],R:[-(W-START_C),-tc(5,0)[1],0]},
+    steps:[['wait',12],['fixed',-41.9,1300,11],['drive',1,0],['drive',1,-38.1]]},
+  f1wait:{name:'Auto Minimal F1 Wait',pw:.30,start:{B:[W-START_C,tc(5,0)[1],180],R:[-(W-START_C),-tc(5,0)[1],0]},
+    steps:[['wait',15],['drive',1,0],['drive',1,-38.1]]},
+  corner:{name:'Auto Minimal Corner',pw:.30,start:{B:[W-START_C,-T/2,180],R:[-(W-START_C),T/2,0]},
+    steps:[['drive',3,0],['drive',3,22]]},
+  duo:{name:'Auto Duo',pw:.50,start:{B:[W-START_C,-T/2,180],R:[-(W-START_C),T/2,0]},
+    steps:[['drive',1,0],['drive',1,2*T],['fire'],['drive',1,2*T-7]]},
+  min:{name:'Auto Minimal',pw:.40,start:{B:[W-START_C,-T/2,180],R:[-(W-START_C),T/2,0]},
+    steps:[['drive',1,0],['drive',1,7]]}
+};
+PROGS.custom={name:'Custom',pw:.40,start:{B:[W-START_C,-T/2,180],R:[-(W-START_C),T/2,0]},steps:[['drive',1,0],['fire']]};
+const r1=v=>Math.round(v*10)/10;
+let prog='f1shoot', ally='B', steps=[], start=[0,0,0], pw=.3, plan=[], t=0, playing=false, last=0;
+const $=id=>document.getElementById(id), cv=$('cv'), ctx=cv.getContext('2d');
+
+function interp(w,p,x){if(x<=w[0])return p[0];if(x>=w[w.length-1])return p[p.length-1];for(let i=0;i<w.length-1;i++)if(x<=w[i+1])return p[i]+(p[i+1]-p[i])*(x-w[i])/(w[i+1]-w[i]);}
+const wrap=a=>{while(a>180)a-=360;while(a<=-180)a+=360;return a};
+function toField(f,l){const h=start[2]*Math.PI/180;return [start[0]+f*Math.cos(h)-l*Math.sin(h),start[1]+f*Math.sin(h)+l*Math.cos(h)]}
+function aim(p,fx){
+  if(fx){const tx=ally==='R'?-12.75:12.75,ty=ally==='R'?13.44:-13.44;return {tx,ty,d:Math.hypot(tx-p[0],ty-p[1]),cmd:fx[0]/0.75,real:fx[0],clip:Math.abs(fx[0]/0.75)>120,spd:fx[1],hood:fx[2],fixed:true}}
+  const tx=ally==='R'?-12.75:12.75, ty=p[1]>0?13.44:-13.44, d=Math.hypot(tx-p[0],ty-p[1]);
+  const raw=wrap(Math.atan2(ty-p[1],tx-p[0])*180/Math.PI-p[2]);
+  const sign=(p[0]<tx?1:-1)*(ty>0?1:-1), cmd=raw+sign*interp(MAP.d,MAP.t,d);
+  return {tx,ty,d,cmd,clip:cmd>170||cmd< -120,spd:interp(MAP.d,MAP.s,d),hood:interp(MAP.d,MAP.h,d)};
+}
+function tileName(x,y){const c=Math.min(5,Math.max(0,Math.floor((x+W)/T))),r=Math.min(5,Math.max(0,Math.floor((y+W)/T)));return 'ABCDEF'[c]+(r+1)}
+function corners(p){const h=p[2]*Math.PI/180,c=Math.cos(h),s=Math.sin(h),a=LEN/2,b=WID/2;return [[a,b],[a,-b],[-a,-b],[-a,b]].map(([f,l])=>[p[0]+f*c-l*s,p[1]+f*s+l*c])}
+
+// build a timed plan from the steps
+function build(){
+  plan=[];let pos=[start[0],start[1]],pf=0,pl=0,time=0;
+  const v=45*pw;
+  steps.forEach((st,i)=>{
+    if(st[0]==='wait'){const until=+st[1]||0,dur=Math.max(0,until-time);plan.push({i,type:'wait',t0:time,t1:time+dur,a:[...pos],b:[...pos],until});time+=dur;}
+    else if(st[0]==='fire'||st[0]==='fixed'){const dur=4.5;plan.push({i,type:'fire',fixed:st[0]==='fixed'?[+st[1],+st[2],+st[3]]:null,t0:time,t1:time+dur,a:[...pos],b:[...pos]});time+=dur;}
+    else{const nf=+st[1]||0,nl=+st[2]||0,dist=Math.hypot(nf-pf,nl-pl),dur=dist/v+(dist>0.1?.6:0)+.25;
+      const b=toField(nf,nl);plan.push({i,type:'drive',t0:time,t1:time+dur,a:[...pos],b,dist});pos=b;pf=nf;pl=nl;time+=dur;}
+  });
+  plan.total=time;
+}
+function poseAt(time){
+  if(!plan.length)return {p:[start[0],start[1],start[2]],seg:null};
+  for(const s of plan){if(time<=s.t1){const u=s.type==='drive'?ease(Math.min(1,Math.max(0,(time-s.t0)/(s.t1-s.t0-.25||1)))):0;
+    return {p:[s.a[0]+(s.b[0]-s.a[0])*u,s.a[1]+(s.b[1]-s.a[1])*u,start[2]],seg:s};}}
+  const e=plan[plan.length-1];return {p:[e.b[0],e.b[1],start[2]],seg:null};
+}
+const ease=u=>u<.5?2*u*u:1-((-2*u+2)**2)/2;
+
+// drawing
+let S=600,K=1;
+const X=x=>(x+W)*K, Y=y=>(W-y)*K;
+function draw(){
+  const dpr=window.devicePixelRatio||1,w=cv.clientWidth;S=w;K=S/(2*W);
+  if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(w*dpr)}
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const css=getComputedStyle(document.documentElement),ink=css.getPropertyValue('--ink'),mat=css.getPropertyValue('--mat'),line=css.getPropertyValue('--line');
+  ctx.fillStyle=mat;ctx.fillRect(0,0,S,S);
+  ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=1;
+  for(let i=1;i<6;i++){ctx.beginPath();ctx.moveTo(i*T*K,0);ctx.lineTo(i*T*K,S);ctx.moveTo(0,i*T*K);ctx.lineTo(S,i*T*K);ctx.stroke()}
+  ctx.fillStyle='rgba(255,255,255,.55)';ctx.font=`600 ${Math.max(10,S/48)}px Overpass`;
+  for(let c=0;c<6;c++)for(let r=0;r<6;r++)ctx.fillText('ABCDEF'[c]+(r+1),c*T*K+5,(6-r)*T*K-5);
+  // walls
+  const wl=Math.max(4,S/120);
+  ctx.fillStyle='#e5383b';ctx.fillRect(0,0,wl,S);ctx.fillStyle='#1f6fff';ctx.fillRect(S-wl,0,wl,S);
+  ctx.fillStyle='#222';ctx.fillRect(0,S-wl,S,wl);ctx.fillRect(0,0,S,wl);
+  ctx.fillStyle='rgba(255,255,255,.8)';ctx.font=`600 ${Math.max(11,S/44)}px Overpass`;ctx.textAlign='center';
+  ctx.fillText('audience',S/2,S-wl-6);ctx.fillText('rear wall',S/2,wl+16);
+  ctx.save();ctx.translate(wl+14,S/2);ctx.rotate(-Math.PI/2);ctx.fillText('red alliance wall',0,0);ctx.restore();
+  ctx.save();ctx.translate(S-wl-14,S/2);ctx.rotate(Math.PI/2);ctx.fillText('blue alliance wall',0,0);ctx.restore();
+  ctx.textAlign='start';
+  // hives
+  [[-12.75,'#e5383b'],[12.75,'#1f6fff']].forEach(([x,c])=>{ctx.strokeStyle=c;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(X(x),Y(13.44));ctx.lineTo(X(x),Y(-13.44));ctx.stroke();
+    [13.44,-13.44].forEach(y=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(X(x),Y(y),6*K,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke()})});
+  // path
+  ctx.strokeStyle='#ffc400';ctx.lineWidth=3;ctx.setLineDash([8,6]);ctx.beginPath();ctx.moveTo(X(start[0]),Y(start[1]));
+  plan.forEach(s=>{if(s.type==='drive')ctx.lineTo(X(s.b[0]),Y(s.b[1]))});ctx.stroke();ctx.setLineDash([]);
+  plan.forEach((s,k)=>{const q=s.b;ctx.fillStyle=s.type==='fire'?'#ff3d8b':'#ffc400';ctx.beginPath();ctx.arc(X(q[0]),Y(q[1]),5,0,7);ctx.fill();
+    ctx.fillStyle='#fff';ctx.font=`700 ${Math.max(11,S/50)}px Overpass`;ctx.fillText(String(s.i+1),X(q[0])+7,Y(q[1])-7)});
+  // ghost of the start and the end footprints
+  const endP=poseAt(plan.total+1).p;
+  footprint([start[0],start[1],start[2]],'rgba(255,255,255,.18)',null);
+  footprint(endP,'rgba(255,196,0,.18)',null);
+  // robot now
+  const {p,seg}=poseAt(t);
+  const fx=curFixed(seg);
+  if(seg&&seg.type==='fire'){const a=aim(p,fx);ctx.strokeStyle='#ff3d8b';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(X(p[0]),Y(p[1]));
+    if(a.fixed){const th=(p[2]+a.real)*Math.PI/180;ctx.lineTo(X(p[0]+90*Math.cos(th)),Y(p[1]+90*Math.sin(th)))}else ctx.lineTo(X(a.tx),Y(a.ty));ctx.stroke()}
+  footprint(p,ally==='R'?'rgba(229,56,59,.85)':'rgba(31,111,255,.85)','#fff',fx);
+  info(p,seg);
+}
+function curFixed(seg){if(seg&&seg.fixed)return seg.fixed;const f=plan.find(s=>s.fixed);return f?f.fixed:null}
+function footprint(p,fill,stroke,fx){
+  const c=corners(p);ctx.beginPath();c.forEach((q,i)=>i?ctx.lineTo(X(q[0]),Y(q[1])):ctx.moveTo(X(q[0]),Y(q[1])));ctx.closePath();
+  ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();
+    const h=p[2]*Math.PI/180,f=[p[0]+LEN/2*Math.cos(h),p[1]+LEN/2*Math.sin(h)];
+    ctx.beginPath();ctx.moveTo(X(p[0]),Y(p[1]));ctx.lineTo(X(f[0]),Y(f[1]));ctx.lineWidth=3;ctx.stroke();
+    const a=aim(p,fx),th=(p[2]+(a.fixed?a.real:a.cmd))*Math.PI/180;ctx.strokeStyle='#ffc400';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(p[0]),Y(p[1]));
+    ctx.lineTo(X(p[0]+10*Math.cos(th)),Y(p[1]+10*Math.sin(th)));ctx.stroke()}
+}
+function info(p,seg){
+  const a=aim(p,curFixed(seg)),cs=corners(p),out=cs.some(q=>Math.abs(q[0])>W||Math.abs(q[1])>W);
+  const clear=Math.min(...cs.flatMap(q=>[W-Math.abs(q[0]),W-Math.abs(q[1])]));
+  const tiles=new Set();for(let i=0;i<=8;i++)for(let j=0;j<=8;j++){const h=p[2]*Math.PI/180,f=-LEN/2+LEN*i/8,l=-WID/2+WID*j/8;tiles.add(tileName(p[0]+f*Math.cos(h)-l*Math.sin(h),p[1]+f*Math.sin(h)+l*Math.cos(h)))}
+  $('nowT').textContent=seg?(seg.type==='fire'?`Step ${seg.i+1}: firing`+(seg.fixed?' (fixed shot)':''):seg.type==='wait'?`Step ${seg.i+1}: waiting until ${seg.until} s`:`Step ${seg.i+1}: driving`):(t>=plan.total?'Finished':'Ready');
+  $('now').innerHTML=`Center on <b>${tileName(p[0],p[1])}</b> (X ${r1(p[0])}, Y ${r1(p[1])}) · footprint on <b>${[...tiles].sort().join(' ')}</b> · `+
+    (out?'<span class="warn">hits a wall</span>':`${r1(clear)} in from the nearest wall`)+(a.clip?' · <span class="warn">turret past its cable limit</span>':'');
+  $('fT').textContent=a.fixed?`${a.real>0?'+':''}${a.real.toFixed(1)}° real`:(a.cmd>0?'+':'')+Math.round(a.cmd)+'°';$('fD').textContent=Math.round(a.d)+'"';
+  $('fS').textContent=Math.round(a.spd);$('fH').textContent=r1(a.hood)+'°';
+  const tot=plan.total||0;$('budget').style.width=Math.min(100,tot/30*100)+'%';$('budget').style.background=tot>30?'var(--red)':'var(--acc)';
+  $('budgetT').textContent=`Route ≈ ${r1(tot)} s of the 30 s autonomous`+(tot>30?' — too long':'');
+  $('clk').textContent=r1(Math.min(t,tot))+' s';$('tl').value=tot?Math.round(Math.min(t,tot)/tot*1000):0;
+  [...$('sl').children].forEach((li,k)=>li.classList.toggle('on',!!seg&&seg.i===+li.dataset.i));
+}
+
+// editor
+const javaLine=s=>s[0]==='fire'?'fire();':s[0]==='wait'?`waitUntil(${s[1]});`:s[0]==='fixed'?`fireFixed(${s[1]}, ${s[2]}, ${s[3]});`:`driveTo(${r1(s[1])}, ${r1(s[2])});`;
+const stepText=s=>s.type==='fire'?(s.fixed?'fixed shot at ':'fire at ')+tileName(s.a[0],s.a[1]):s.type==='wait'?'wait until '+s.until+' s':'drive '+r1(s.dist)+' in → '+tileName(s.b[0],s.b[1]);
+function table(){
+  $('tb').innerHTML=steps.map((s,i)=>s[0]==='wait'
+    ?`<tr><td>${i+1}</td><td class="k">waitUntil (s)</td><td><input data-i="${i}" data-k="1" type="number" step="0.5" value="${s[1]}" aria-label="Seconds, step ${i+1}"></td><td></td><td><button data-del="${i}" aria-label="Delete step ${i+1}">✕</button></td></tr>`
+    :s[0]==='fixed'
+    ?`<tr><td>${i+1}</td><td class="k" colspan="3">fireFixed(${s[1]}, ${s[2]}, ${s[3]})</td><td><button data-del="${i}" aria-label="Delete step ${i+1}">✕</button></td></tr>`
+    :s[0]==='fire'
+    ?`<tr><td>${i+1}</td><td class="k">fire()</td><td></td><td></td><td><button data-del="${i}" aria-label="Delete step ${i+1}">✕</button></td></tr>`
+    :`<tr><td>${i+1}</td><td class="k">driveTo</td><td><input data-i="${i}" data-k="1" type="number" step="0.5" value="${r1(s[1])}" aria-label="Forward, step ${i+1}"></td><td><input data-i="${i}" data-k="2" type="number" step="0.5" value="${r1(s[2])}" aria-label="Left, step ${i+1}"></td><td><button data-del="${i}" aria-label="Delete step ${i+1}">✕</button></td></tr>`).join('');
+  $('sl').innerHTML=plan.map(s=>`<li data-i="${s.i}"><span>${r1(s.t0)} s</span><span>${stepText(s)}</span><span>${r1(s.t1-s.t0)} s</span></li>`).join('');
+  $('java').textContent=steps.map(javaLine).join('\n')+`\n// top power: ${pw}`;
+}
+function load(){
+  const P=PROGS[prog];steps=P.steps.map(s=>[...s]);start=[...P.start[ally]];pw=P.pw;
+  $('sx').value=r1(start[0]);$('sy').value=r1(start[1]);$('sh').value=start[2];$('pw').value=pw;t=0;refresh();
+}
+function refresh(){build();table();draw()}
+$('tb').addEventListener('input',e=>{const el=e.target;if(el.dataset.i==null)return;steps[+el.dataset.i][+el.dataset.k]=parseFloat(el.value)||0;build();$('sl').innerHTML='';table2();draw()});
+function table2(){$('sl').innerHTML=plan.map(s=>`<li data-i="${s.i}"><span>${r1(s.t0)} s</span><span>${stepText(s)}</span><span>${r1(s.t1-s.t0)} s</span></li>`).join('');
+  $('java').textContent=steps.map(javaLine).join('\n')+`\n// top power: ${pw}`}
+$('tb').addEventListener('click',e=>{const d=e.target.dataset.del;if(d==null)return;steps.splice(+d,1);refresh()});
+$('addD').onclick=()=>{const l=[...steps].reverse().find(s=>s[0]==='drive');steps.push(['drive',l?l[1]:0,l?l[2]:0]);refresh()};
+$('addF').onclick=()=>{steps.push(['fire']);refresh()};
+$('addW').onclick=()=>{steps.push(['wait',Math.ceil((plan.total||0)+1)]);refresh()};
+['sx','sy','sh'].forEach((id,k)=>$(id).addEventListener('input',e=>{start[k]=parseFloat(e.target.value)||0;build();table2();draw()}));
+$('pw').addEventListener('input',e=>{pw=Math.min(1,Math.max(.1,parseFloat(e.target.value)||.3));build();table2();draw()});
+$('prog').onchange=e=>{prog=e.target.value;load()};
+$('aB').onclick=()=>{ally='B';$('aB').setAttribute('aria-pressed','true');$('aR').setAttribute('aria-pressed','false');load()};
+$('aR').onclick=()=>{ally='R';$('aR').setAttribute('aria-pressed','true');$('aB').setAttribute('aria-pressed','false');load()};
+$('pp').onclick=()=>{if(t>=plan.total)t=0;playing=!playing;$('pp').textContent=playing?'❚❚ Pause':'▶ Play';last=performance.now();if(playing)requestAnimationFrame(loop)};
+$('rs').onclick=()=>{t=0;playing=false;$('pp').textContent='▶ Play';draw()};
+$('tl').addEventListener('input',e=>{t=e.target.value/1000*plan.total;draw()});
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('java').textContent);$('cpT').textContent='Copied'}catch(_){$('cpT').textContent='Select the text and copy it'}};
+function loop(now){if(!playing)return;t+=(now-last)/1000*(+$('spd').value);last=now;
+  if(t>=plan.total){t=plan.total;playing=false;$('pp').textContent='▶ Play'}draw();if(playing)requestAnimationFrame(loop)}
+const ro=new ResizeObserver(draw);ro.observe(cv);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+document.fonts&&document.fonts.ready.then(draw);
+load();
+}
+</script>
+</body>
+</html>

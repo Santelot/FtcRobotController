@@ -1,0 +1,25 @@
+--------- beginning of main
+12-12 13:39:50.376   999  1145 V Robocol : received command: CMD_SET_MATCH_NUMBER(35718) 0
+12-12 13:39:50.378   999  1145 V Robocol : received command: CMD_INIT_OP_MODE(35719) Final Biobuzz Dec 11 Auto Minimal RED
+12-12 13:39:50.406   999  1237 V RobotCore: thread: ...terminating 'OpModeThread'
+12-12 13:39:50.410   999  1169 I RobotCore: Attempting to switch to OpMode Final Biobuzz Dec 11 Auto Minimal RED
+12-12 13:39:50.416   999  1169 I RobotCore: ******************** START - OPMODE Final Biobuzz Dec 11 Auto Minimal RED ********************
+12-12 13:39:50.621   999  1169 D HardwareMap: Clearing which device instances have been retrieved
+12-12 13:39:50.627   999  1238 V RobotCore: thread: 'OpModeThread' starting...
+12-12 13:39:50.652   999  1156 V Robocol : sending CMD_NOTIFY_INIT_OP_MODE(65488), attempt: 0
+12-12 13:39:50.720   999  1238 I I2C     : Automatically initializing I2C device GoBildaPrismDriver (USB (embedded); module 173; bus 2; addr7=0x38)
+12-12 13:39:50.757   999  1238 I I2C     : Automatically initializing I2C device GoBildaPinpointDriver (USB (embedded); module 173; bus 1; addr7=0x31)
+12-12 13:40:38.938   999  1145 V Robocol : received command: CMD_RUN_OP_MODE(36700) Final Biobuzz Dec 11 Auto Minimal RED
+12-12 13:40:38.973   999  1156 V Robocol : sending CMD_NOTIFY_RUN_OP_MODE(9446), attempt: 0
+12-12 13:40:51.337   999  1145 V Robocol : received command: CMD_INIT_OP_MODE(36877) $Stop$Robot$
+12-12 13:40:51.357   999  1238 V RobotCore: nack rec'd mod=173 msg#=0 ref#=0 reason=CANCELLED_FOR_SAFETY:259
+12-12 13:40:51.360   999  1238 D RobotCore: User runOpModeMethod exited
+12-12 13:40:51.362   999  1238 V RobotCore: thread: ...terminating 'OpModeThread'
+12-12 13:40:51.368   999  1169 I RobotCore: Attempting to switch to OpMode $Stop$Robot$
+12-12 13:40:51.370   999  1169 I RobotCore: ******************** STOP - OPMODE /storage/emulated/0/FIRST/matchlogs/Match-0-Final_Biobuzz_Dec_11_Auto_Minimal_RED.txt ********************
+12-12 13:40:51.377   999  1169 D HardwareMap: Clearing which device instances have been retrieved
+12-12 13:40:51.378   999  1241 I RobotCore: saving match logcat to /storage/emulated/0/FIRST/matchlogs/Match-0-Final_Biobuzz_Dec_11_Auto_Minimal_RED.txt
+12-12 13:40:51.378   999  1241 I RobotCore: logging command line: exec logcat -d -T '12-12 13:39:50.000' -f '/storage/emulated/0/FIRST/matchlogs/Match-0-Final_Biobuzz_Dec_11_Auto_Minimal_RED.txt' -n4 -v threadtime UsbRequestJNI:S UsbRequest:S art:W ThreadPool:W System:W ExtendedExtractor:W OMXClient:W MediaPlayer:W dalvikvm:W  *:V
+12-12 13:40:51.382   999  1244 V RobotCore: thread: 'OpModeThread' starting...
+12-12 13:40:51.412   999  1156 V Robocol : sending CMD_NOTIFY_INIT_OP_MODE(11874), attempt: 0
+12-12 13:40:51.412   999  1156 V Robocol : sending CMD_NOTIFY_RUN_OP_MODE(11876), attempt: 0
